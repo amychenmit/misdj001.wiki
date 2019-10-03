@@ -1,0 +1,170 @@
+進入後台創建帳號密碼？
+<pre><code>
+AmyChen:misdj chenmeijun$ . venv/bin/activate
+(venv) AmyChen:misdj chenmeijun$ cd misdj
+(venv) AmyChen:misdj chenmeijun$ ls -l
+total 8
+-rw-r--r--  1 chenmeijun  staff    0 10  3 10:12 db.sqlite3
+-rwxr-xr-x  1 chenmeijun  staff  625 10  3 10:09 manage.py
+drwxr-xr-x  7 chenmeijun  staff  224 10  3 10:12 misdj
+(venv) AmyChen:misdj chenmeijun$ ./manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying sessions.0001_initial... OK
+(venv) AmyChen:misdj chenmeijun$ ./manage.py createsuperuser
+使用者名稱 (leave blank to use 'chenmeijun'): amychenmit 
+電子信箱: amychenmit@gmail.com
+Password: 
+Password (again): 
+Superuser created successfully.
+</code></pre>
+
+<pre><code>
+(venv) AmyChen:misdj chenmeijun$ echo "# misdj001" >> README.md
+(venv) AmyChen:misdj chenmeijun$ git init
+Initialized empty Git repository in /Users/chenmeijun/misdj/misdj/.git/
+(venv) AmyChen:misdj chenmeijun$ git add README.md
+(venv) AmyChen:misdj chenmeijun$ git commit -m "first commit"
+[master (root-commit) f82509d] first commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+(venv) AmyChen:misdj chenmeijun$ git remote add origin https://github.com/amychenmit/misdj001.git
+(venv) AmyChen:misdj chenmeijun$ git push -u origin master
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 225 bytes | 225.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0)
+To https://github.com/amychenmit/misdj001.git
+ * [new branch]      master -> master
+Branch 'master' set up to track remote branch 'master' from 'origin'.
+(venv) AmyChen:misdj chenmeijun$ git add .
+(venv) AmyChen:misdj chenmeijun$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   db.sqlite3
+	new file:   manage.py
+	new file:   misdj/__init__.py
+	new file:   misdj/__pycache__/__init__.cpython-37.pyc
+	new file:   misdj/__pycache__/settings.cpython-37.pyc
+	new file:   misdj/__pycache__/urls.cpython-37.pyc
+	new file:   misdj/__pycache__/wsgi.cpython-37.pyc
+	new file:   misdj/settings.py
+	new file:   misdj/urls.py
+	new file:   misdj/wsgi.py
+
+(venv) AmyChen:misdj chenmeijun$ git commit -m"INIT"
+[master 1765c82] INIT
+ 10 files changed, 178 insertions(+)
+ create mode 100644 db.sqlite3
+ create mode 100755 manage.py
+ create mode 100644 misdj/__init__.py
+ create mode 100644 misdj/__pycache__/__init__.cpython-37.pyc
+ create mode 100644 misdj/__pycache__/settings.cpython-37.pyc
+ create mode 100644 misdj/__pycache__/urls.cpython-37.pyc
+ create mode 100644 misdj/__pycache__/wsgi.cpython-37.pyc
+ create mode 100644 misdj/settings.py
+ create mode 100644 misdj/urls.py
+ create mode 100644 misdj/wsgi.py
+(venv) AmyChen:misdj chenmeijun$ git push -u origin master
+Enumerating objects: 15, done.
+Counting objects: 100% (15/15), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (13/13), done.
+Writing objects: 100% (14/14), 10.15 KiB | 3.38 MiB/s, done.
+Total 14 (delta 1), reused 0 (delta 0)
+remote: Resolving deltas: 100% (1/1), done.
+To https://github.com/amychenmit/misdj001.git
+   f82509d..1765c82  master -> master
+Branch 'master' set up to track remote branch 'master' from 'origin'.
+(venv) AmyChen:misdj chenmeijun$ ls -l
+total 272
+-rw-r--r--  1 chenmeijun  staff      11 10  3 11:38 README.md
+-rw-r--r--  1 chenmeijun  staff  131072 10  3 11:26 db.sqlite3
+-rwxr-xr-x  1 chenmeijun  staff     625 10  3 10:09 manage.py
+drwxr-xr-x  7 chenmeijun  staff     224 10  3 10:12 misdj
+(venv) AmyChen:misdj chenmeijun$ ./manage.py startapp note
+(venv) AmyChen:misdj chenmeijun$ ./manage.py makemigrations
+No changes detected
+(venv) AmyChen:misdj chenmeijun$ ./manage.py makemigrations
+No changes detected
+(venv) AmyChen:misdj chenmeijun$ ./manage.py makemigrations
+Migrations for 'note':
+  note/migrations/0001_initial.py
+    - Create model Note
+(venv) AmyChen:misdj chenmeijun$ ./manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, note, sessions
+Running migrations:
+  Applying note.0001_initial... OK
+(venv) AmyChen:misdj chenmeijun$ git add .
+(venv) AmyChen:misdj chenmeijun$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   db.sqlite3
+	modified:   misdj/__pycache__/settings.cpython-37.pyc
+	modified:   misdj/settings.py
+	new file:   note/__init__.py
+	new file:   note/__pycache__/__init__.cpython-37.pyc
+	new file:   note/__pycache__/admin.cpython-37.pyc
+	new file:   note/__pycache__/models.cpython-37.pyc
+	new file:   note/admin.py
+	new file:   note/apps.py
+	new file:   note/migrations/0001_initial.py
+	new file:   note/migrations/__init__.py
+	new file:   note/migrations/__pycache__/0001_initial.cpython-37.pyc
+	new file:   note/migrations/__pycache__/__init__.cpython-37.pyc
+	new file:   note/models.py
+	new file:   note/tests.py
+	new file:   note/views.py
+
+(venv) AmyChen:misdj chenmeijun$ git commit -m'fix'
+[master 107dbf5] fix
+ 16 files changed, 49 insertions(+)
+ create mode 100644 note/__init__.py
+ create mode 100644 note/__pycache__/__init__.cpython-37.pyc
+ create mode 100644 note/__pycache__/admin.cpython-37.pyc
+ create mode 100644 note/__pycache__/models.cpython-37.pyc
+ create mode 100644 note/admin.py
+ create mode 100644 note/apps.py
+ create mode 100644 note/migrations/0001_initial.py
+ create mode 100644 note/migrations/__init__.py
+ create mode 100644 note/migrations/__pycache__/0001_initial.cpython-37.pyc
+ create mode 100644 note/migrations/__pycache__/__init__.cpython-37.pyc
+ create mode 100644 note/models.py
+ create mode 100644 note/tests.py
+ create mode 100644 note/views.py
+(venv) AmyChen:misdj chenmeijun$ git push -u origin master
+Enumerating objects: 28, done.
+Counting objects: 100% (28/28), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (22/22), done.
+Writing objects: 100% (22/22), 4.37 KiB | 639.00 KiB/s, done.
+Total 22 (delta 5), reused 0 (delta 0)
+remote: Resolving deltas: 100% (5/5), completed with 4 local objects.
+To https://github.com/amychenmit/misdj001.git
+   1765c82..107dbf5  master -> master
+Branch 'master' set up to track remote branch 'master' from 'origin'.
+(venv) AmyChen:misdj chenmeijun$ 
